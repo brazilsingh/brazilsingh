@@ -55,7 +55,7 @@ function dia2(c,t){vessel(c,540,1,.10);planMan(c,540,1,[0,0,0]);const h=[ss(51.2
  lead(c,335,460,300,330,ss(51.3,52,t));label(c,'head',300,310,ss(51.6,52.4,t),'center',56,'FellI','#5e1c0e');
  lead(c,1000,322,1060,212,ss(52.3,53,t));lead(c,1000,758,1060,868,ss(52.3,53,t));label(c,'hands',1075,222,ss(52.6,53.4,t),'left',56,'FellI','#5e1c0e');label(c,'hands',1075,892,ss(52.6,53.4,t),'left',56,'FellI','#5e1c0e');
  lead(c,1572,560,1640,690,ss(53.3,54,t));label(c,'feet',1650,740,ss(53.6,54.4,t),'center',56,'FellI','#5e1c0e');
- label(c,'Schematic after Plutarch. Proportions are interpretive.',440,985,ss(48.6,50,t)*.8,'left',32);}
+ label(c,'Schematic after Plutarch. Proportions are interpretive.',440,975,ss(48.4,49.6,t),'left',40,'FellI','#150c06');}
 // ----- actors
 const lying=(o={})=>({back:(c,t)=>{condemnedBack(c,0,.36,.03*Math.sin(t*.35)*(o.still||t>70?0:1));},front:c=>handFront(c,.10,.36)});
 const both=(...a)=>({back:(c,t)=>a.forEach(x=>x.back&&x.back(c,t)),front:(c,t)=>a.forEach(x=>x.front&&x.front(c,t))});
@@ -86,10 +86,10 @@ const TOTAL=163.4;
 const fadeAt=t=>ss(0,2.6,t)*(1-ss(158.6,162.4,t));
 // ----- typography over picture
 const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'];
-function titles(c,t){const w=(a,b,f=.9)=>ss(a,a+f,t)*(1-ss(b-f,b,t));const tx=(s,x,y,sz,f,a,al='center',sp='0px')=>{if(a<=0)return;c.save();c.globalAlpha=a;c.font=`${sz}px ${f}`;c.letterSpacing=sp;c.textAlign=al;c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=22;c.fillStyle='#efe3cb';c.fillText(s,x,y);c.restore();};
+function titles(c,t){const w=(a,b,f=.9)=>ss(a,a+f,t)*(1-ss(b-f,b,t));const plate=(x,y,w,h,a)=>{if(a<=0)return;c.save();c.globalAlpha=a;c.filter='blur(26px)';c.fillStyle='rgba(18,13,9,.72)';c.fillRect(x,y,w,h);c.restore();};const tx=(s,x,y,sz,f,a,al='center',sp='0px')=>{if(a<=0)return;c.save();c.globalAlpha=a;c.font=`${sz}px ${f}`;c.letterSpacing=sp;c.textAlign=al;c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=22;c.fillStyle='#efe3cb';c.fillText(s,x,y);c.restore();};
  tx('The Boats',960,330,150,'FellSC',w(8.5,14.3,1.1),'center','6px');tx('Scaphism',960,415,54,'FellI',w(11.6,14.3),'center','4px');
  tx('After Plutarch, Life of Artaxerxes, 16',130,968,40,'FellI',w(17.6,26.6),'left','1px');
- tx('The setting is an artistic reconstruction. Plutarch names no location.',130,968,36,'FellI',w(83.6,89.0),'left','1px');
+ plate(90,918,1090,74,w(85.4,90.6));tx('The setting is an artistic reconstruction. Plutarch names no location.',130,968,38,'FellI',w(85.4,90.6),'left','1px');
  const a=ss(109.4,110.2,t)*(1-ss(130.4,131.5,t));if(a>0){const d=Math.min(16,dayAt(t)[0]);tx('Day '+ROM[d],960,190,84,'FellSC',a*(1-ss(126.4,127.2,t)),'center','5px');tx('Seventeen days',960,190,84,'FellSC',a*ss(127.0,127.9,t),'center','5px');
   c.save();c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=10;c.strokeStyle='#efe3cb';c.lineCap='round';let x=960-(16*25+3*22)/2;for(let i=0;i<17;i++){const p=ss(DAYT[i]+.02,DAYT[i]+.26,t);if(p>0){const r=rnd(i*91+7);r();const s=(r()-.5)*7;c.globalAlpha=a*.92;c.lineWidth=4.2+r()*1.4;c.beginPath();c.moveTo(x+s,968-22);c.lineTo(mix(x+s,x-s,p),mix(946,990,p));c.stroke();}x+=25+((i+1)%5?0:22);}c.restore();
   tx('A claim of the ancient narrative, not an independently verified fact',960,1040,36,'FellI',a*ss(124.4,125.4,t),'center','1px');}}
