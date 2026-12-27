@@ -187,15 +187,15 @@ vec3 honey(vec2 s){
  return c;}
 void main(){vec2 s=vec2((q.x-.5)*A,q.y-.5);vec3 c;if(uMode==0)c=world(s);else if(uMode==1)c=diagram(s);else if(uMode==2)c=honey(s);else c=vec3(0);o=vec4(max(c,0.),1.);}`;
 const PS=`#version 300 es
-precision highp float;in vec2 q;out vec4 o;uniform sampler2D t,t2,tB,tY;uniform float T,uFade,uX,uExp,uRay,uSoft;uniform vec2 uSunS;uniform vec3 uTint;
+precision highp float;in vec2 q;out vec4 o;uniform sampler2D t,t2,tB,tY,tB2,tY2;uniform float uExp2;uniform float T,uFade,uX,uExp,uRay,uSoft;uniform vec2 uSunS;uniform vec3 uTint;
 float h(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 vec3 bl(sampler2D s,vec2 u,float l){vec2 js=vec2(h(gl_FragCoord.xy+l*17.),h(gl_FragCoord.yx+l*31.+5.))-.5;u+=js*exp2(l)/vec2(1920.,1080.)*1.1;vec2 e=exp2(l)/vec2(1920.,1080.)*.75;return(textureLod(s,u+e*vec2(1,.4),l).rgb+textureLod(s,u+e*vec2(-.4,1),l).rgb+textureLod(s,u-e*vec2(1,.4),l).rgb+textureLod(s,u-e*vec2(-.4,1),l).rgb)*.25;}
 vec3 get(vec2 u){vec2 d=(u-.5);float r=dot(d,d);vec2 ca=d*r*.0032;vec3 c=vec3(textureLod(t,u+ca,0.).r,textureLod(t,u,0.).g,textureLod(t,u-ca,0.).b);
  float so=uSoft*smoothstep(.10,.42,r);if(so>0.)c=mix(c,bl(t,u,2.2),so);return c;}
 void main(){vec2 u=q;vec3 c=get(u);vec3 b=texture(tB,u).rgb;c=c*.92+b*.13+max(b-.75,0.)*.28;
  c+=texture(tY,u).rgb;
- if(uX>0.)c=mix(c,textureLod(t2,u,0.).rgb,uX);
- c*=uExp;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));
+ c*=uExp;if(uX>0.){vec3 d=textureLod(t2,u,0.).rgb,e=texture(tB2,u).rgb;d=d*.92+e*.13+max(e-.75,0.)*.28+texture(tY2,u).rgb;c=mix(c,d*uExp2,uX);}
+ c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));
  float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.90);c+=mix(vec3(-.012,.006,.022),vec3(.020,.004,-.018),smoothstep(.1,.8,l))*1.2;c=mix(c,c*c*(3.-2.*c),.32);
  vec2 v=(q-.5)*vec2(1.15,1.);c*=1.-.92*pow(dot(v,v)*1.55,1.35);
  c+=(h(gl_FragCoord.xy+fract(T*24.)*311.)-.5)*.030*(1.-.55*l);
