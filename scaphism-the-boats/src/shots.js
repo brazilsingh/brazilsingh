@@ -26,9 +26,9 @@ const DAYT=(()=>{const o=[];let u=TL0;for(const d of DUR){o.push(u);u+=d}o.push(
 function lapse(t){const[d,ph]=dayAt(t);const cont=d+ph;let e,ax;
  if(d>=17){e=-.45;ax=2;}else{const dl=.66;e=ph<dl?1.02*Math.sin(Math.PI*ph/dl)-.03:-.62*Math.sin(Math.PI*(ph-dl)/(1-dl))-.03;ax=-1.05+2.1*(ph/dl);}
  // light follows a smooth daily wave, not the raw elevation: no hard flashes when days are short
- const dl_=d>=17||(d==16&&ph>.83)?0:.5+.5*Math.cos(2*Math.PI*(ph-.33)),pE=mix(-.42,.62,dl_);const nt=1-ss(-.34,-.04,pE),mp=d>=17?.42+ph:(ph-.66)/.34;const moon=[-.75+1.35*mp,.16+.34*Math.sin(Math.PI*cl(mp))];
- const day=ss(-.06,.42,pE);const L=nt>.5?[moon[0],Math.max(moon[1],.25),-.7]:[ax,Math.max(e,.03),-.55];
- return base(byElev(pE),{sun:[ax,e],moon:nt>0?moon:[9,9],moonI:nt*.9,disc:ss(-.05,.02,e),glow:.20+.80*day,stars:nt,key:nt>.5?.42*ss(.5,.9,nt):day,L,cloud:.38+.18*Math.sin(cont*2.1),ct:cont*26,exp:mix(1.55,1,day)*mix(1,.88,day),mist:.30+.35*(1-day),ray:.35*day,cont,d,ph});}
+ const amp=mix(.66,1,cl(((DUR[Math.min(d,16)])-.72)/.7)),dl_=d>=17||(d==16&&ph>.83)?0:.5+.5*amp*Math.cos(2*Math.PI*(ph-.33));const nt=1-cl((dl_-.12)/.40),mp=d>=17?.42+ph:(ph-.66)/.34;const moon=[-.75+1.35*mp,.16+.34*Math.sin(Math.PI*cl(mp))];
+ const day=cl((dl_-.38)/.62),pp=dl_<.34?pal('night','pre',dl_/.34):dl_<.67?pal('pre','dawn',(dl_-.34)/.33):pal('dawn','day',(dl_-.67)/.33*.62);const L=nt>.5?[moon[0],Math.max(moon[1],.25),-.7]:[ax,Math.max(e,.03),-.55];
+ return base(pp,{sun:[ax,e],moon:nt>0?moon:[9,9],moonI:nt*.9,disc:ss(-.05,.25,e),glow:.20+.80*day,stars:nt,key:nt>.5?.42*cl((nt-.5)/.4):day,L,cloud:.38+.18*Math.sin(cont*2.1),ct:cont*26,exp:mix(1.55,1,day)*mix(1,.88,day),mist:.30+.35*(1-day),ray:.35*day,cont,d,ph});}
 // ----- ink diagram
 function vessel(c,cy,p,wash=.10,top=false){const X0=440,X1=1480,hw=172;const edge=(s,k)=>{const o=[];for(let i=0;i<=60;i++){const u=i/60*2-1;const w=hw*k*(.40+.60*Math.pow(1-Math.pow(Math.abs(u),2.7),.62));o.push([960+u*520*(k>.99?1:.985),cy+s*w]);}return o};
  const line=(P,q,w,a=.9)=>{const n=Math.floor(P.length*cl(q));if(n<2)return;c.lineWidth=w;c.strokeStyle=`rgba(38,24,14,${a})`;c.beginPath();P.slice(0,n).forEach((v,i)=>i?c.lineTo(...v):c.moveTo(...v));c.stroke();};
