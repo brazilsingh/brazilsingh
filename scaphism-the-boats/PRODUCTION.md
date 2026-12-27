@@ -117,7 +117,7 @@ Sky and clouds → sun, moon, stars → three ridges → far bank → water with
 
 - **Picture.** One locked view while sun and moon cross seventeen times. A Roman numeral counts *Day I* to *Day XVII* and a tally stroke is cut for each. It ends at night on *Seventeen days / A claim of the ancient narrative, not an independently verified fact.*
 - **Camera.** A single slow push, 6.6 m to 5.3 m, so only the light seems to move.
-- **Environment.** Racing cloud, sweeping shadows, stars and moon. Days run 1.9 s, shorten to 0.72 s, then slow again. Changes stay below 1.5 per second to avoid harsh flicker.
+- **Environment.** Racing cloud, sweeping shadows, stars and moon. Days run 1.9 s, shorten to 0.72 s, then slow again. Light rises and falls as a smooth wave, at most 1.4 cycles per second, to avoid harsh flashing.
 - **Light.** Full cycle: dawn, day, dusk, moonlight.
 - **Sound effects.** A soft rush and a cut for every day; night insects at the end.
 - **Music.** The only pulse in the film, one drum per day, with strings climbing step by step, then dropping away.

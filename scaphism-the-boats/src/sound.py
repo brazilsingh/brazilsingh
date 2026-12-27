@@ -43,7 +43,7 @@ def breath(notes,g,pan):  # reed-flute line, breathy, distant
     L=notes[-1][0]+notes[-1][2]-notes[0][0]+2; k=int(L*sr); u=np.arange(k)/sr; f=np.zeros(k); e=np.zeros(k); a0=notes[0][0]
     f[:]=hz(notes[0][1]); 
     for a,m,d in notes: i=int((a-a0)*sr); f[i:]=hz(m); w=u-(a-a0); e=np.maximum(e,np.clip(w/.55,0,1)*np.clip((d+.7-w)/.9,0,1)*(w>0))
-    s=int(.13*sr); f=np.convolve(np.pad(f,(s,s),'edge'),np.ones(s)/s,'same')[s:-s]; f*=1+.006*np.sin(tau*4.7*u)*np.clip(e*1.4-.5,0,1); ph=tau*np.cumsum(f)/sr
+    s=int(.13*sr); f=fftconvolve(np.pad(f,(s,s),'edge'),np.ones(s)/s,'same')[s:-s]; f*=1+.006*np.sin(tau*4.7*u)*np.clip(e*1.4-.5,0,1); ph=tau*np.cumsum(f)/sr
     x=(np.sin(ph)+.32*np.sin(2*ph)+.14*np.sin(3*ph)+.05*np.sin(4*ph))+bp(R.standard_normal(k),500,3600,1)*.45; x*=e**1.4; add(mu,x,a0,g*.25,pan); add(wet,x,a0,g,pan)
 # drone, always present, breathing
 dr=sum(np.sin(tau*f*t+p+.6*slow(.2,int(f)))*g for f,g,p in[(36.71,.9,0),(36.95,.6,1),(73.42,.55,2),(73.9,.35,3),(110.1,.22,4),(146.8,.08,5)])*(1+.18*slow(.25,3))
@@ -104,9 +104,9 @@ u=bp(np.sin(tau*4300*t+2*np.sin(tau*2*t)),3800,4900,1)*np.clip(np.sin(tau*13*t),
 # ---------------- VOICE
 v,vs=sf.read(f'{W}/voice_raw.wav'); v=resample_poly(v,48000,vs)[:n]; v=np.pad(v,(0,n-len(v)))
 v=bp(v,62,None); v=v+.42*bp(v,85,210,1)-.16*bp(v,280,480,1)+.20*bp(v,2600,5200,1)
-lev=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same')+1e-9); th=.085; v*=np.minimum(1,(th/lev)**.42); v/=abs(v).max()
+lev=np.sqrt(np.maximum(fftconvolve(v**2,np.ones(2400)/2400,"same"),0)+1e-9); th=.085; v*=np.minimum(1,(th/lev)**.42); v/=abs(v).max()
 vv=np.stack([v,v]); vr=verb(vv,1.1,180,4200,5)
-duck=np.convolve((lev>.012).astype(float),np.hanning(int(.7*sr))/np.hanning(int(.7*sr)).sum(),'same')
+duck=fftconvolve((lev>.012).astype(float),np.hanning(int(.7*sr))/np.hanning(int(.7*sr)).sum(),'same')
 mus=mu+verb(wet,4.6,90,4800,1)*.55; mus/=np.percentile(abs(mus),99.9); eff=fx+verb(fxw,2.4,150,6000,2)*.8
 if '--stems' in sys.argv: 
     for a,b in[('voice',vv*.7),('music',mus*.4),('sfx',eff)]: sf.write(f'{W}/stem_{a}.wav',(b.T).astype('float32'),sr)
